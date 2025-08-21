@@ -1,0 +1,15 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: cluster-example
+spec:
+  instances: 3
+  bootstrap:
+    initdb:
+      database: app
+      owner: ariu
+      secret:
+        name: app-secret
+
+  storage:
+    size: 1Gi

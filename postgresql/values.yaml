@@ -1,0 +1,24 @@
+initdb:
+  active: true
+  database: app
+  owner: ariu
+  secret: 
+    name: app-secret
+    username: ariu
+    password: test
+  import:
+    active: true
+    type: microservice
+    database:
+      - app
+
+externalClusters:
+  enabled: false
+  source: "cluster-example-rw"
+  host: "cluster-example-rw"
+  user: ""
+  secret:
+    name: ""
+    key: ""
+
+storage: 1Gi

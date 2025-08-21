@@ -1,0 +1,29 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: cluster-microservice
+spec:
+  instances: 3
+  bootstrap:
+    initdb:
+      owner: ariu
+      secret:
+        name: app-secret
+      import:
+        type: microservice
+        databases:
+        - app
+        source:
+          externalCluster: source
+
+  storage:
+    size: 1Gi
+
+  externalClusters:
+  - name: source
+    connectionParameters:
+      host: cluster-example-rw
+      user: ariu
+    password:
+      name: app-secret
+      key: password

@@ -1,0 +1,44 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: {{ .Release.Name }}
+  namespace: {{ .Release.Namespace | default "postgresql-cluster"}}
+spec:
+  storage:
+    size: {{ .Values.storage }}
+  bootstrap:
+    {{- if .Values.initdb.active }}
+    {{- with .Values.initdb }}
+    initdb:
+        {{- if .database }}
+        database: {{ .database }}
+        {{- end }}
+        owner: {{ .owner }}
+        {{- if .secret }}
+        secret:
+            name: {{ $.Release.Name }}-secret-auth
+        {{- end }}
+        {{- if .import.active }}
+        import:
+            type: {{ .import.type }}
+            databases:
+            {{- range .import.database }}
+            - {{ . | quote }}
+            {{- end }}
+            source:
+                externalCluster: {{ $.Values.externalClusters.source }}
+        {{- end }}
+    {{- end }}
+    {{- end }}
+    {{- if .Values.externalClusters.enabled }}
+  externalClusters:
+  {{- with .Values.externalClusters }}
+  - name: {{ .source }}
+    connectionParameters:
+      host: {{ .host }}
+      user: {{ .user }}
+    password:
+      name: {{ .secret.name }}
+      key:  {{ .secret.key }}
+  {{- end }}
+  {{- end }}
