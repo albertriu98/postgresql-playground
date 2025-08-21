@@ -1,20 +1,26 @@
-initdb:
-  active: true
-  database: app
-  owner: ariu
+database:
+  owner: ""
+  name: ""
+  custom_credentials: true
   secret: 
-    name: app-secret
-    username: ariu
-    password: test
+    username: ""
+    password: ""
+
+initdb:
+  enabled: false
   import:
     active: true
     type: microservice
     database:
       - app
 
+pg_basebackup:
+  enabled: false
+  source: ""
+
 externalClusters:
   enabled: false
-  source: "cluster-example-rw"
+  name: "cluster-example-rw"
   host: "cluster-example-rw"
   user: ""
   secret:
@@ -22,3 +28,4 @@ externalClusters:
     key: ""
 
 storage: 1Gi
+instances: 3

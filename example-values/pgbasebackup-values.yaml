@@ -1,0 +1,24 @@
+database:
+  owner: "ariu"
+  name: "app"
+  custom_credentials: true
+  secret: 
+    username: "ariu"
+    password: "test"
+
+pg_basebackup:
+  enabled: true
+
+
+storage: 1Gi
+
+externalClusters:
+  enabled: true
+  name: "source"
+  host: "cluster-example-rw"
+  user: "ariu"
+  secret:
+    name: "app-secret"
+    key: "password"
+
+instances: 3

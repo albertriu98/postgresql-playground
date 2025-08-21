@@ -1,11 +1,13 @@
+database:
+  owner: "ariu"
+  name: "app"
+  custom_credentials: true
+  secret: 
+    username: "ariu"
+    password: "test"
+
 initdb:
   active: true
-  database: cars
-  owner: ariu
-  secret:
-    name: app-secret
-    username: ariu
-    password: test
   import:
     active: true
     type: microservice
@@ -17,9 +19,11 @@ storage: 1Gi
 
 externalClusters:
   enabled: true
-  source: "source"
+  name: "source"
   host: "cluster-example-rw"
   user: "ariu"
   secret:
     name: "app-secret"
     key: "password"
+
+instances: 3

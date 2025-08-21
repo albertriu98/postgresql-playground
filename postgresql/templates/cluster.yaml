@@ -2,19 +2,20 @@ apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
   name: {{ .Release.Name }}
-  namespace: {{ .Release.Namespace | default "postgresql-cluster"}}
+  namespace: {{ .Release.Namespace }}
 spec:
+  instances: {{ .Values.instances }}
   storage:
     size: {{ .Values.storage }}
   bootstrap:
-    {{- if .Values.initdb.active }}
+    {{- if .Values.initdb.enabled }}
     {{- with .Values.initdb }}
     initdb:
-        {{- if .database }}
-        database: {{ .database }}
+        {{- if $.Values.database.name }}
+        database: {{ $.Values.database.name }}
         {{- end }}
-        owner: {{ .owner }}
-        {{- if .secret }}
+        owner: {{ $.Values.database.owner }}
+        {{- if $.Values.database.custom_credentials }}
         secret:
             name: {{ $.Release.Name }}-secret-auth
         {{- end }}
@@ -26,14 +27,26 @@ spec:
             - {{ . | quote }}
             {{- end }}
             source:
-                externalCluster: {{ $.Values.externalClusters.source }}
+                externalCluster: {{ $.Values.externalClusters.name }}
         {{- end }}
     {{- end }}
     {{- end }}
-    {{- if .Values.externalClusters.enabled }}
+    {{- if  .Values.pg_basebackup.enabled }}
+    pg_basebackup:
+        {{- with .Values.pg_basebackup }}
+        source: {{ $.Values.externalClusters.name }}
+        database: {{ $.Values.database.name }}
+        owner: {{ $.Values.database.owner }}
+        {{- if $.Values.database.custom_credentials }}
+        secret: 
+          name: {{ $.Release.Name }}-secret-auth
+        {{- end }}
+        {{- end }}
+    {{- end }}
+  {{- if .Values.externalClusters.enabled }}
   externalClusters:
   {{- with .Values.externalClusters }}
-  - name: {{ .source }}
+  - name: {{ .name }}
     connectionParameters:
       host: {{ .host }}
       user: {{ .user }}
