@@ -7,6 +7,12 @@ In the example-values folder you can find various values for the Helm chart to d
 
 - pgbasebackuo-values.yaml contains values to deploy a new cluster from pg_basebackup method. The user specified in the externalCLuster config must have the correct permissions.
 
+Future Work:
+
+- Add TLS auth for local user and externalCLusters
+- Add helpers to Helm chart.
+- Add replication cluster feature
+
 ----
 
 
