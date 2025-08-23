@@ -11,6 +11,7 @@ Future Work:
 
 - Add TLS auth for local user and externalCLusters
 - Add helpers to Helm chart.
+- Add schema to Chart
 - Add replication cluster feature
 
 ----
